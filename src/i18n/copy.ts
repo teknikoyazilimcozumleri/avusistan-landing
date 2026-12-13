@@ -417,8 +417,8 @@ export const contact = {
   form: {
     title: p("Teklif formu", "Quote form"),
     note: p(
-      "Gönder'e bastığınızda e-posta uygulamanız açılır ve ileti bu adrese hazırlanır.",
-      "When you press send, your email app opens with the message addressed here.",
+      "Gönder'e bastığınızda iletiniz bize ulaşır.",
+      "When you press send, your message is delivered to us.",
     ),
     name: p("Ad soyad", "Full name"),
     firm: p("Büro adı", "Firm name"),
@@ -442,10 +442,6 @@ export const contact = {
       "Büronuzun büyüklüğünü ve modelden beklediğiniz işi yazın.",
       "Describe the size of the firm and the work you want the model to take on.",
     ),
-    submit: p("E-posta ile gönder", "Send by email"),
-    status: p(
-      "E-posta uygulamanız açıldıysa ileti hazırdır. Açılmazsa adresi kopyalayıp doğrudan yazın.",
-      "If your email app opened, the message is ready. If it did not, copy the address and write directly.",
-    ),
+    submit: p("Gönder", "Send"),
   },
 };

@@ -14,7 +14,11 @@ const fieldClass =
   "w-full rounded-xl border border-line bg-paper px-4 py-3 text-ink outline-none focus:border-navy focus:ring-2 focus:ring-navy/30";
 ---
 
-<form id="quote-form" class="space-y-5">
+<form id="quote-form" class="space-y-5" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value={SITE.web3formsAccessKey} />
+  <input type="hidden" name="redirect" value="https://avusistan.com" />
+  <input type="hidden" name="subject" value="Avusistan teklif formu" />
+  <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
   <div>
     <label for="name" class="mb-2 block text-sm font-semibold text-ink">
       <Bi text={contact.form.name} />
@@ -120,51 +124,4 @@ const fieldClass =
   >
     <Bi text={contact.form.submit} />
   </button>
-  <p id="form-status" class="hidden text-sm leading-6 text-navy" role="status"></p>
 </form>
-
-<script define:vars={{ email: SITE.email, statusTr: contact.form.status.tr, statusEn: contact.form.status.en }}>
-  const form = document.getElementById("quote-form");
-  const status = document.getElementById("form-status");
-
-  form?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!(form instanceof HTMLFormElement)) return;
-
-    const data = new FormData(form);
-    const lang = document.documentElement.getAttribute("data-lang") === "en" ? "en" : "tr";
-    const sizeField = form.querySelector("#size");
-    const sizeLabel =
-      sizeField instanceof HTMLSelectElement ? sizeField.options[sizeField.selectedIndex]?.textContent?.trim() : "";
-    const phone = String(data.get("phone") || "").trim();
-
-    const lines =
-      lang === "en"
-        ? [
-            `Name: ${data.get("name")}`,
-            `Firm: ${data.get("firm")}`,
-            `Email: ${data.get("email")}`,
-            `Phone: ${phone || "-"}`,
-            `Firm size: ${sizeLabel || data.get("size")}`,
-            "",
-            String(data.get("message") || ""),
-          ]
-        : [
-            `Ad soyad: ${data.get("name")}`,
-            `Büro: ${data.get("firm")}`,
-            `E-posta: ${data.get("email")}`,
-            `Telefon: ${phone || "-"}`,
-            `Büro ölçeği: ${sizeLabel || data.get("size")}`,
-            "",
-            String(data.get("message") || ""),
-          ];
-
-    const subject = lang === "en" ? "Avusistan pricing request" : "Avusistan fiyat talebi";
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-
-    if (status) {
-      status.textContent = lang === "en" ? statusEn : statusTr;
-      status.classList.remove("hidden");
-    }
-  });
-</script>

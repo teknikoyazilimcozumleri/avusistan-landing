@@ -9,6 +9,5 @@ export const SITE = {
   author: "Tekniko Yazılım Çözümleri",
   email: "info@teknikoyazilimcozumleri.com",
   ogImage: "/favicon.svg",
-  // Web3Forms: kept for the unused legacy form component. Leave empty to disable it.
-  web3formsAccessKey: "",
+  web3formsAccessKey: "63935025-60ac-487b-8967-09aa7520c119",
 };
