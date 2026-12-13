@@ -1,0 +1,17 @@
+---
+import { ui } from "../i18n/copy";
+---
+
+<div
+  class="inline-flex items-center rounded-full border border-line bg-card p-0.5"
+  role="group"
+>
+  <span class="sr-only lang-tr">{ui.langLabel.tr}</span>
+  <span class="sr-only lang-en">{ui.langLabel.en}</span>
+  <button type="button" data-set-lang="tr" class="lang-btn" aria-pressed="true">
+    TR
+  </button>
+  <button type="button" data-set-lang="en" class="lang-btn" aria-pressed="false">
+    EN
+  </button>
+</div>

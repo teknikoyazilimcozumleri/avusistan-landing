@@ -1,59 +1,129 @@
 ---
+import { Icon } from "astro-icon/components";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import CTA from "../components/CTA.astro";
+import Bi from "../components/Bi.astro";
 import { SITE } from "../config/site.mjs";
+import { about } from "../i18n/copy";
+
+const principleIcons = ["tabler:lock", "tabler:shield-check", "tabler:key", "tabler:users"] as const;
 ---
 
 <Layout
-  title={`About | ${SITE.title}`}
-  description="Learn more about Astro Base - a minimal, modern starter template for building fast websites with Astro, React, Tailwind CSS, and Framer Motion."
+  title={about.meta.title.tr}
+  titleEn={about.meta.title.en}
+  description={about.meta.description.tr}
+  descriptionEn={about.meta.description.en}
   canonicalURL={`${SITE.url}/about`}
 >
   <Header />
-  <main id="main-content" role="main">
-    <section class="max-w-4xl mx-auto px-4 py-20">
-      <h1 class="text-5xl font-bold text-gray-900 mb-4">{SITE.title}</h1>
-      <p class="text-xl text-gray-600 mb-12">
-        {SITE.description} This template is designed to be a starting point for
-        your next project, showcasing the power of Astro combined with React,
-        Tailwind CSS, and Framer Motion for building fast, modern websites.
+  <main id="main-content">
+    <section class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <p class="text-sm font-semibold tracking-[0.16em] text-brass uppercase">
+        <Bi text={about.hero.eyebrow} />
       </p>
+      <h1 class="mt-4 max-w-3xl font-serif text-5xl leading-[1.05] text-ink md:text-6xl">
+        <Bi text={about.hero.title} />
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-muted">
+        <Bi text={about.hero.lead} />
+      </p>
+    </section>
 
-      <div class="prose prose-lg max-w-none">
-        <h2>Features</h2>
-        <ul>
-          <li>
-            <strong>Astro</strong> - Lightning-fast static site generation
-          </li>
-          <li>
-            <strong>React</strong> - Component-based UI library for interactive
-            components
-          </li>
-          <li>
-            <strong>Tailwind CSS v4</strong> - Utility-first CSS framework for rapid
-            styling
-          </li>
-          <li>
-            <strong>Framer Motion</strong> - Smooth scroll reveal animations with
-            spring physics
-          </li>
-          <li>
-            <strong>Astro Icons</strong> - Beautiful icon component library with
-            Tabler icon set
-          </li>
-          <li><strong>MDX</strong> - Write JSX in your Markdown documents</li>
-          <li>
-            <strong>Sass</strong> - CSS preprocessor with variables, mixins, and
-            nesting
-          </li>
-          <li>
-            <strong>Tailwind Typography</strong> - Beautiful typography styles for
-            markdown content
-          </li>
-        </ul>
+    <section class="border-y border-line bg-card">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 py-16 md:grid-cols-12 md:py-20">
+        <div class="md:col-span-4">
+          <p class="text-sm font-semibold tracking-[0.16em] text-brass uppercase">
+            <Bi text={about.why.eyebrow} />
+          </p>
+          <h2 class="mt-3 font-serif text-4xl leading-tight text-ink">
+            <Bi text={about.why.title} />
+          </h2>
+        </div>
+        <p class="text-lg leading-8 text-muted md:col-span-8">
+          <Bi text={about.why.body} />
+        </p>
       </div>
     </section>
+
+    <section class="mx-auto max-w-6xl px-4 py-20">
+      <p class="text-sm font-semibold tracking-[0.16em] text-brass uppercase">
+        <Bi text={about.service.eyebrow} />
+      </p>
+      <h2 class="mt-3 max-w-2xl font-serif text-4xl leading-tight text-ink md:text-5xl">
+        <Bi text={about.service.title} />
+      </h2>
+      <p class="mt-5 max-w-2xl text-lg leading-8 text-muted">
+        <Bi text={about.service.lead} />
+      </p>
+      <ol class="mt-12 grid gap-5 md:grid-cols-2">
+        {
+          about.service.steps.map((step, index) => (
+            <li class="rounded-2xl border border-line bg-card p-6">
+              <span class="font-serif text-3xl text-brass">{String(index + 1).padStart(2, "0")}</span>
+              <h3 class="mt-3 font-serif text-2xl text-ink">
+                <Bi text={step.title} />
+              </h3>
+              <p class="mt-3 text-sm leading-6 text-muted">
+                <Bi text={step.body} />
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="bg-navy text-paper">
+      <div class="mx-auto max-w-6xl px-4 py-20">
+        <p class="text-sm font-semibold tracking-[0.16em] text-brass-soft uppercase">
+          <Bi text={about.principles.eyebrow} />
+        </p>
+        <h2 class="mt-3 max-w-2xl font-serif text-4xl leading-tight md:text-5xl">
+          <Bi text={about.principles.title} />
+        </h2>
+        <div class="mt-12 grid gap-5 sm:grid-cols-2">
+          {
+            about.principles.items.map((item, index) => (
+              <article class="rounded-2xl border border-white/10 bg-white/5 p-6">
+                <Icon name={principleIcons[index]} class="h-6 w-6 text-brass-soft" aria-hidden="true" />
+                <h3 class="mt-4 font-serif text-2xl">
+                  <Bi text={item.title} />
+                </h3>
+                <p class="mt-3 text-sm leading-6 text-paper/80">
+                  <Bi text={item.body} />
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-6xl gap-6 px-4 py-20 md:grid-cols-2">
+      <article class="rounded-2xl border border-line bg-card p-8">
+        <p class="text-sm font-semibold tracking-[0.16em] text-brass uppercase">
+          <Bi text={about.who.eyebrow} />
+        </p>
+        <h2 class="mt-3 font-serif text-3xl leading-tight text-ink">
+          <Bi text={about.who.title} />
+        </h2>
+        <p class="mt-4 text-base leading-7 text-muted">
+          <Bi text={about.who.body} />
+        </p>
+      </article>
+      <article class="rounded-2xl bg-navy-deep p-8 text-paper">
+        <h2 class="font-serif text-3xl leading-tight">
+          <Bi text={about.lawyer.title} />
+        </h2>
+        <p class="mt-4 text-base leading-7 text-paper/80">
+          <Bi text={about.lawyer.body} />
+        </p>
+      </article>
+    </section>
+
+    <CTA id="teklif" />
   </main>
   <Footer />
 </Layout>

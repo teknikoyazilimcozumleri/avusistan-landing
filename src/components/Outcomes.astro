@@ -1,0 +1,33 @@
+---
+import { Icon } from "astro-icon/components";
+import Bi from "./Bi.astro";
+import { home } from "../i18n/copy";
+
+const icons = ["tabler:bolt", "tabler:hand-click", "tabler:clock-hour-4"] as const;
+---
+
+<section id="kazanim" class="bg-navy text-paper">
+  <div class="mx-auto max-w-6xl px-4 py-20">
+    <p class="text-sm font-semibold tracking-[0.16em] text-brass-soft uppercase">
+      <Bi text={home.outcomes.eyebrow} />
+    </p>
+    <h2 class="mt-3 max-w-2xl font-serif text-4xl leading-tight md:text-5xl">
+      <Bi text={home.outcomes.title} />
+    </h2>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {
+        home.outcomes.items.map((item, index) => (
+          <article class="rounded-2xl border border-white/10 bg-white/5 p-6">
+            <Icon name={icons[index]} class="h-6 w-6 text-brass-soft" aria-hidden="true" />
+            <h3 class="mt-4 font-serif text-2xl">
+              <Bi text={item.title} />
+            </h3>
+            <p class="mt-3 text-sm leading-6 text-paper/80">
+              <Bi text={item.body} />
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

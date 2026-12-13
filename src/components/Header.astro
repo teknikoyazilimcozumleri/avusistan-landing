@@ -1,139 +1,128 @@
 ---
 import { Icon } from "astro-icon/components";
-import { SITE } from "../config/site.mjs";
+import Bi from "./Bi.astro";
+import LangToggle from "./LangToggle.astro";
+import { ui } from "../i18n/copy";
+import { href, isCurrent } from "../utils/href";
+
+const path = Astro.url.pathname;
+const links = [
+  { href: href("/"), path: "/", label: ui.nav.home },
+  { href: href("/about"), path: "/about", label: ui.nav.about },
+  { href: href("/contact"), path: "/contact", label: ui.nav.contact },
+];
 ---
 
-<header
-  class="w-full py-4 px-4 border-b border-gray-200 bg-white sticky top-0 z-50"
-  role="banner"
->
+<header class="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur" role="banner">
   <nav
-    class="max-w-6xl mx-auto flex items-center justify-between"
-    aria-label="Main navigation"
+    class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3"
+    data-aria-tr="Ana menü"
+    data-aria-en="Main menu"
+    aria-label="Ana menü"
   >
-    <a
-      href="/"
-      class="text-2xl font-bold text-gray-900 hover:text-gray-700 transition-colors"
-      aria-label="Astro Base - Home"
-    >
-      {SITE.title}
+    <a href={href("/")} class="flex items-center gap-3 text-ink">
+      <span
+        class="flex h-9 w-9 items-center justify-center rounded-md bg-navy font-serif text-xl text-paper"
+        aria-hidden="true"
+      >
+        A
+      </span>
+      <span class="leading-tight">
+        <span class="block font-serif text-2xl tracking-tight">Avusistan</span>
+        <span class="block text-[0.7rem] text-muted">Tekniko Yazılım Çözümleri</span>
+      </span>
     </a>
-    
-    <!-- Mobile menu button -->
+
     <button
       type="button"
-      class="md:hidden p-2 text-gray-600 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 rounded-lg"
-      aria-label="Toggle menu"
+      class="rounded-lg p-2 text-ink lg:hidden"
       aria-expanded="false"
       aria-controls="mobile-menu"
       id="mobile-menu-button"
     >
-      <Icon name="tabler:menu-2" class="w-6 h-6" aria-hidden="true" />
+      <span class="sr-only lang-tr">{ui.menuOpen.tr}</span>
+      <span class="sr-only lang-en">{ui.menuOpen.en}</span>
+      <Icon name="tabler:menu-2" class="icon-open h-6 w-6" aria-hidden="true" />
+      <Icon name="tabler:x" class="icon-close h-6 w-6" aria-hidden="true" />
     </button>
 
-    <!-- Desktop navigation -->
-    <ul class="hidden md:flex items-center gap-6" role="list">
-      <li>
-        <a
-          href="/features"
-          class="text-gray-600 hover:text-gray-900 transition-colors"
-          aria-current={Astro.url.pathname === '/features' ? 'page' : undefined}
-        >
-          Features
-        </a>
-      </li>
-      <li>
-        <a
-          href="/about"
-          class="text-gray-600 hover:text-gray-900 transition-colors"
-          aria-current={Astro.url.pathname === '/about' ? 'page' : undefined}
-        >
-          About
-        </a>
-      </li>
-      <li>
-        <a
-          href="/contact"
-          class="px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors"
-          aria-current={Astro.url.pathname === '/contact' ? 'page' : undefined}
-        >
-          Contact
-        </a>
-      </li>
-    </ul>
+    <div class="hidden items-center gap-6 lg:flex">
+      <ul class="flex items-center gap-6" role="list">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class:list={[
+                  "text-sm font-medium transition-colors",
+                  isCurrent(path, link.path) ? "text-ink" : "text-muted hover:text-ink",
+                ]}
+                aria-current={isCurrent(path, link.path) ? "page" : undefined}
+              >
+                <Bi text={link.label} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <LangToggle />
+      <a
+        href={href("/contact")}
+        class="rounded-full bg-navy px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-navy-deep"
+      >
+        <Bi text={ui.nav.quote} />
+      </a>
+    </div>
   </nav>
 
-  <!-- Mobile menu -->
-  <div
-    id="mobile-menu"
-    class="hidden md:hidden border-t border-gray-200 bg-white"
-    role="menu"
-    aria-labelledby="mobile-menu-button"
-  >
-    <ul class="flex flex-col py-4" role="list">
-      <li>
-        <a
-          href="/features"
-          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
-          role="menuitem"
-          aria-current={Astro.url.pathname === '/features' ? 'page' : undefined}
-        >
-          Features
-        </a>
-      </li>
-      <li>
-        <a
-          href="/about"
-          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
-          role="menuitem"
-          aria-current={Astro.url.pathname === '/about' ? 'page' : undefined}
-        >
-          About
-        </a>
-      </li>
-      <li>
-        <a
-          href="/contact"
-          class="block px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
-          role="menuitem"
-          aria-current={Astro.url.pathname === '/contact' ? 'page' : undefined}
-        >
-          Contact
-        </a>
-      </li>
+  <div id="mobile-menu" class="hidden border-t border-line bg-paper lg:hidden" aria-labelledby="mobile-menu-button">
+    <ul class="mx-auto flex max-w-6xl flex-col px-2 py-2" role="list">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="block rounded-lg px-3 py-3 text-ink hover:bg-card"
+              aria-current={isCurrent(path, link.path) ? "page" : undefined}
+            >
+              <Bi text={link.label} />
+            </a>
+          </li>
+        ))
+      }
     </ul>
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pb-4">
+      <LangToggle />
+      <a href={href("/contact")} class="rounded-full bg-navy px-4 py-2 text-sm font-semibold text-paper">
+        <Bi text={ui.nav.quote} />
+      </a>
+    </div>
   </div>
 </header>
 
 <script>
-  // Mobile menu toggle functionality
-  const menuButton = document.getElementById('mobile-menu-button');
-  const mobileMenu = document.getElementById('mobile-menu');
-  
+  const menuButton = document.getElementById("mobile-menu-button");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  const setOpen = (open: boolean) => {
+    if (!menuButton || !mobileMenu) return;
+    menuButton.setAttribute("aria-expanded", String(open));
+    mobileMenu.classList.toggle("hidden", !open);
+  };
+
   if (menuButton && mobileMenu) {
-    menuButton.addEventListener('click', () => {
-      const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
-      menuButton.setAttribute('aria-expanded', String(!isExpanded));
-      mobileMenu.classList.toggle('hidden');
+    menuButton.addEventListener("click", () => {
+      setOpen(menuButton.getAttribute("aria-expanded") !== "true");
     });
 
-    // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
-      if (
-        !menuButton.contains(e.target as Node) &&
-        !mobileMenu.contains(e.target as Node) &&
-        !mobileMenu.classList.contains('hidden')
-      ) {
-        menuButton.setAttribute('aria-expanded', 'false');
-        mobileMenu.classList.add('hidden');
-      }
+    document.addEventListener("click", (event) => {
+      const target = event.target as Node;
+      if (!menuButton.contains(target) && !mobileMenu.contains(target)) setOpen(false);
     });
 
-    // Close menu on escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
-        menuButton.setAttribute('aria-expanded', 'false');
-        mobileMenu.classList.add('hidden');
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
         menuButton.focus();
       }
     });

@@ -1,11 +1,14 @@
 export const SITE = {
-  title: "Tekniko Yazılım Çözümleri Şablonu",
-  description: "",
-  defaultLanguage: "en",
-  url: "https://teknikoyazilimcozumleri.example.com", // Update this with your actual site URL
+  title: "Avusistan",
+  description:
+    "Hukuk büronuzun kendi sunucularında çalışan yapay zekâ. Belge analizi, dilekçe taslağı ve dosya soruları; müvekkil evrakı büro içinde kalır.",
+  defaultLanguage: "tr",
+  origin: "https://teknikoyazilimcozumleri.github.io",
+  base: "/avusistan-landing",
+  url: "https://teknikoyazilimcozumleri.github.io/avusistan-landing",
   author: "Tekniko Yazılım Çözümleri",
-  ogImage: "/og-image.png", // Add this image to your public folder
-  // Web3Forms: Get your access key from https://web3forms.com
-  // Leave empty to disable form submissions
-  web3formsAccessKey: "", // e.g., "YOUR_ACCESS_KEY_HERE"
+  email: "info@teknikoyazilimcozumleri.com",
+  ogImage: "/favicon.svg",
+  // Web3Forms: kept for the unused legacy form component. Leave empty to disable it.
+  web3formsAccessKey: "",
 };

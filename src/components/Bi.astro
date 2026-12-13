@@ -1,0 +1,11 @@
+---
+import type { Phrase } from "../i18n/copy";
+
+interface Props {
+  text: Phrase;
+}
+
+const { text } = Astro.props;
+---
+
+<span class="lang-tr whitespace-pre-line">{text.tr}</span><span class="lang-en whitespace-pre-line">{text.en}</span>

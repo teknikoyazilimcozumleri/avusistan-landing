@@ -1,7 +1,80 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Accessibility: Skip to content link */
+@theme {
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --color-ink: #142033;
+  --color-muted: #3e4d63;
+  --color-paper: #f3efe6;
+  --color-card: #fbf8f2;
+  --color-line: #e0d6c6;
+  --color-brass: #5e3d1c;
+  --color-brass-soft: #f0e0c4;
+  --color-navy: #173454;
+  --color-navy-deep: #10243c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+html:not([data-lang="en"]) .lang-en {
+  display: none !important;
+}
+
+html[data-lang="en"] .lang-tr {
+  display: none !important;
+}
+
+.lang-btn {
+  min-width: 2.5rem;
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+}
+
+html:not([data-lang="en"]) [data-set-lang="tr"],
+html[data-lang="en"] [data-set-lang="en"] {
+  background: var(--color-navy);
+  color: var(--color-card);
+}
+
+#guvenlik,
+#ozellikler,
+#kazanim,
+#fiyat,
+#uygulama {
+  scroll-margin-top: 5.5rem;
+}
+
+#mobile-menu-button .icon-close {
+  display: none;
+}
+
+#mobile-menu-button[aria-expanded="true"] .icon-open {
+  display: none;
+}
+
+#mobile-menu-button[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 3px;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -14,7 +87,8 @@
   border-width: 0;
 }
 
-.sr-only:focus {
+.sr-only:focus,
+.sr-only:focus-visible {
   position: fixed;
   width: auto;
   height: auto;
@@ -23,4 +97,10 @@
   overflow: visible;
   clip: auto;
   white-space: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

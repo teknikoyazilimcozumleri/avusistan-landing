@@ -1,6 +1,8 @@
 export interface SEOProps {
   title?: string;
+  titleEn?: string;
   description?: string;
+  descriptionEn?: string;
   canonicalURL?: string;
   ogTitle?: string;
   ogDescription?: string;

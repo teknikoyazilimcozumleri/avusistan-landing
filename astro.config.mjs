@@ -9,9 +9,9 @@ import { SITE } from "./src/config/site.mjs";
 
 // https://astro.build/config
 export default defineConfig({
-  output: 'static',
-  site: SITE.url,
-  integrations: [icon()],
+  output: "static",
+  site: "https://avusistan.com",
+  integrations: [react(), mdx(), sitemap(), icon()],
   vite: {
     plugins: [tailwindcss()],
     build: {

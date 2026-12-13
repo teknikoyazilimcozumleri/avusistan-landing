@@ -2,21 +2,30 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
+import Outcomes from "../components/Outcomes.astro";
 import Features from "../components/Features.astro";
+import Security from "../components/Security.astro";
+import Delivery from "../components/Delivery.astro";
 import CTA from "../components/CTA.astro";
 import Footer from "../components/Footer.astro";
 import { SITE } from "../config/site.mjs";
+import { home } from "../i18n/copy";
 ---
 
 <Layout
-  title={SITE.title}
-  description={SITE.description}
+  title={home.meta.title.tr}
+  titleEn={home.meta.title.en}
+  description={home.meta.description.tr}
+  descriptionEn={home.meta.description.en}
   canonicalURL={SITE.url}
 >
   <Header />
-  <main id="main-content" role="main">
+  <main id="main-content">
     <Hero />
+    <Outcomes />
     <Features />
+    <Security />
+    <Delivery />
     <CTA />
   </main>
   <Footer />

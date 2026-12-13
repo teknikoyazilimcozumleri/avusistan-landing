@@ -1,7 +1,9 @@
 ---
-import '../styles/global.css';
-import { SITE } from '../config/site.mjs';
-import type { SEOProps } from '../types/seo';
+import "../styles/global.css";
+import { SITE } from "../config/site.mjs";
+import { ui } from "../i18n/copy";
+import { href } from "../utils/href";
+import type { SEOProps } from "../types/seo";
 
 interface Props extends SEOProps {
   lang?: string;
@@ -9,13 +11,15 @@ interface Props extends SEOProps {
 
 const {
   title = SITE.title,
+  titleEn = title,
   description = SITE.description,
+  descriptionEn = description,
   canonicalURL,
   ogTitle = title,
   ogDescription = description,
   ogImage = SITE.ogImage,
-  ogType = 'website',
-  twitterCard = 'summary_large_image',
+  ogType = "website",
+  twitterCard = "summary_large_image",
   twitterTitle = ogTitle,
   twitterDescription = ogDescription,
   twitterImage = ogImage,
@@ -24,73 +28,164 @@ const {
   lang = SITE.defaultLanguage,
 } = Astro.props;
 
-// Construct full URLs
-const currentPath = Astro.url.pathname;
-const canonicalPath = canonicalURL || currentPath;
-const siteURL = new URL(canonicalPath, SITE.url);
+const resolveUrl = (value: string | undefined): URL => {
+  if (!value) return Astro.url;
+  if (value.startsWith("http://") || value.startsWith("https://")) return new URL(value);
+  const path = value.startsWith("/") ? value : `/${value}`;
+  return new URL(`${SITE.url}${path}`);
+};
 
-// Handle image URLs - support both absolute URLs and relative paths
+const siteURL = resolveUrl(canonicalURL);
+
 const getFullImageUrl = (image: string): string => {
-  if (image.startsWith('http://') || image.startsWith('https://')) {
-    return image;
-  }
-  return new URL(image, SITE.url).href;
+  if (image.startsWith("http://") || image.startsWith("https://")) return image;
+  const path = image.startsWith("/") ? image : `/${image}`;
+  return `${SITE.url}${path}`;
 };
 
 const fullOgImage = getFullImageUrl(ogImage);
 const fullTwitterImage = getFullImageUrl(twitterImage);
 
-// Build robots meta content
-const robotsContent = [
-  noindex ? 'noindex' : 'index',
-  nofollow ? 'nofollow' : 'follow',
-].join(', ');
+const robotsContent = [noindex ? "noindex" : "index", nofollow ? "nofollow" : "follow"].join(", ");
 ---
 
 <!doctype html>
-<html lang={lang}>
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		
-		<!-- Resource Hints -->
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-		
-		<!-- Preload Critical Resources -->
-		<link rel="preload" href="/favicon.svg" as="image" type="image/svg+xml" />
-		
-		<!-- Primary Meta Tags -->
-		<title>{title}</title>
-		<meta name="title" content={title} />
-		<meta name="description" content={description} />
-		<meta name="robots" content={robotsContent} />
-		<link rel="canonical" href={siteURL.href} />
-		
-		<!-- Open Graph / Facebook -->
-		<meta property="og:type" content={ogType} />
-		<meta property="og:url" content={siteURL.href} />
-		<meta property="og:title" content={ogTitle} />
-		<meta property="og:description" content={ogDescription} />
-		<meta property="og:image" content={fullOgImage} />
-		<meta property="og:site_name" content={SITE.title} />
-		
-		<!-- Twitter -->
-		<meta name="twitter:card" content={twitterCard} />
-		<meta name="twitter:url" content={siteURL.href} />
-		<meta name="twitter:title" content={twitterTitle} />
-		<meta name="twitter:description" content={twitterDescription} />
-		<meta name="twitter:image" content={fullTwitterImage} />
-	</head>
-	<body class="min-h-screen bg-gray-50">
-		<a
-			href="#main-content"
-			class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-black focus:text-white focus:rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black"
-		>
-			Skip to main content
-		</a>
-		<slot />
-	</body>
+<html
+  lang={lang}
+  data-title-tr={title}
+  data-title-en={titleEn}
+  data-desc-tr={description}
+  data-desc-en={descriptionEn}
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href={href("favicon.svg")} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#173454" />
+    <meta name="author" content={SITE.author} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
+    <link rel="canonical" href={siteURL.href} />
+
+    <script is:inline>
+      (function () {
+        var lang = "tr";
+        try {
+          var stored = localStorage.getItem("avusistan-lang");
+          if (stored === "en" || stored === "tr") lang = stored;
+        } catch (e) {}
+        if (lang === "en") document.documentElement.setAttribute("data-lang", "en");
+        document.documentElement.lang = lang;
+        var title =
+          lang === "en"
+            ? document.documentElement.getAttribute("data-title-en")
+            : document.documentElement.getAttribute("data-title-tr");
+        var description =
+          lang === "en"
+            ? document.documentElement.getAttribute("data-desc-en")
+            : document.documentElement.getAttribute("data-desc-tr");
+        if (title) document.title = title;
+        var descriptionMeta = document.querySelector('meta[name="description"]');
+        if (descriptionMeta && description) descriptionMeta.setAttribute("content", description);
+      })();
+    </script>
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={siteURL.href} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={fullOgImage} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <meta name="twitter:card" content={twitterCard} />
+    <meta name="twitter:url" content={siteURL.href} />
+    <meta name="twitter:title" content={twitterTitle} />
+    <meta name="twitter:description" content={twitterDescription} />
+    <meta name="twitter:image" content={fullTwitterImage} />
+  </head>
+  <body class="min-h-screen bg-paper text-ink antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:top-4 focus:left-4 focus:z-50 focus:bg-navy focus:text-paper focus:rounded-lg"
+    >
+      <span class="lang-tr">{ui.skip.tr}</span>
+      <span class="lang-en">{ui.skip.en}</span>
+    </a>
+    <slot />
+    <script is:inline>
+      (function () {
+        function currentLang() {
+          return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "tr";
+        }
+
+        function apply(lang) {
+          if (lang === "en") document.documentElement.setAttribute("data-lang", "en");
+          else document.documentElement.removeAttribute("data-lang");
+          document.documentElement.lang = lang;
+          try {
+            localStorage.setItem("avusistan-lang", lang);
+          } catch (e) {}
+
+          var title =
+            lang === "en"
+              ? document.documentElement.getAttribute("data-title-en")
+              : document.documentElement.getAttribute("data-title-tr");
+          var description =
+            lang === "en"
+              ? document.documentElement.getAttribute("data-desc-en")
+              : document.documentElement.getAttribute("data-desc-tr");
+          if (title) document.title = title;
+          var descriptionMeta = document.querySelector('meta[name="description"]');
+          if (descriptionMeta && description) descriptionMeta.setAttribute("content", description);
+
+          document.querySelectorAll("[data-ph-tr]").forEach(function (el) {
+            var next = lang === "en" ? el.getAttribute("data-ph-en") : el.getAttribute("data-ph-tr");
+            if (next != null) el.setAttribute("placeholder", next);
+          });
+
+          document.querySelectorAll("option[data-tr]").forEach(function (el) {
+            var next = lang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-tr");
+            if (next != null) el.textContent = next;
+          });
+
+          document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+            button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === lang ? "true" : "false");
+          });
+
+          document.querySelectorAll("[data-aria-tr]").forEach(function (el) {
+            var next = lang === "en" ? el.getAttribute("data-aria-en") : el.getAttribute("data-aria-tr");
+            if (next != null) el.setAttribute("aria-label", next);
+          });
+
+          document.querySelectorAll("[data-alt-tr]").forEach(function (el) {
+            var next = lang === "en" ? el.getAttribute("data-alt-en") : el.getAttribute("data-alt-tr");
+            if (next != null) el.setAttribute("alt", next);
+          });
+        }
+
+        apply(currentLang());
+
+        document.addEventListener("click", function (event) {
+          var target = event.target;
+          if (!target || !target.closest) return;
+          var button = target.closest("[data-set-lang]");
+          if (!button) return;
+          apply(button.getAttribute("data-set-lang") === "en" ? "en" : "tr");
+        });
+      })();
+    </script>
+  </body>
 </html>

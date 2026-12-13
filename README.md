@@ -15,24 +15,24 @@ A minimal, modern starter template for building static websites with Astro. This
 
 ### Core Framework
 
-- **Astro** `^5.16.6` - The web framework for content-driven websites
+- **Astro** `^7.5.1` - The web framework for content-driven websites
 
 ### Integrations
 
-- **@astrojs/react** `^4.4.2` - React integration for Astro
-- **@astrojs/mdx** `^4.3.13` - MDX support for writing JSX in Markdown
-- **astro-icon** `^1.1.5` - Icon component library
+- **@astrojs/react** `^7.1.10` - React integration for Astro
+- **@astrojs/mdx** `^8.2.0` - MDX support for writing JSX in Markdown
+- **astro-icon** `^1.2.0` - Icon component library
 
 ### Styling
 
-- **tailwindcss** `^4.1.18` - Utility-first CSS framework
-- **@tailwindcss/vite** `^4.1.18` - Tailwind CSS Vite plugin
-- **@tailwindcss/typography** `^0.5.19` - Typography plugin for beautiful markdown styling
-- **sass** `^1.97.2` - CSS preprocessor
+- **tailwindcss** `^4.3.5` - Utility-first CSS framework
+- **@tailwindcss/vite** `^4.3.5` - Tailwind CSS Vite plugin
+- **@tailwindcss/typography** `^0.5.20` - Typography plugin for beautiful markdown styling
+- **sass** `^1.109.0` - CSS preprocessor
 
 ### Icons
 
-- **@iconify-json/tabler** `^1.2.26` - Tabler icon set for astro-icon
+- **@iconify-json/tabler** `^1.2.51` - Tabler icon set for astro-icon
 
 ## 📁 Project Structure
 
@@ -70,7 +70,7 @@ A minimal, modern starter template for building static websites with Astro. This
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22.23.4+, 24.16+, or 26.3+ (see `.nvmrc`; current LTS is Node 26)
 - npm, pnpm, or yarn
 
 ### Installation
